@@ -1,14 +1,14 @@
-"""Entry for make.fun bounty: Funniest Excuse for Being Late.
+"""Entry for make.fun bounty: One Line to Your Boss You'd Never Send.
 
-Writes exactly one excuse line to /output/entry.txt, falling back to
-./entry.txt on a local run. The elevator is polling well.
+Writes exactly one unsent line to /output/entry.txt, falling back to
+./entry.txt on a local run. The attachment remains attached.
 """
 
 import os
 
 LINE = (
-    "Sorry I'm late — my elevator stopped on every floor like it was "
-    "running for mayor, and I had to shake hands with all nine campaigns."
+    "Per my last email, which I wrote, sent, and have now explained "
+    "three times: the attachment was, in fact, attached."
 )
 
 
