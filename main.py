@@ -1,14 +1,15 @@
-"""Entry for make.fun bounty: One Line to Your Boss You'd Never Send.
+"""Entry for make.fun bounty: Your Wallet's One-Line Yelp Review of Your Spending.
 
-Writes exactly one unsent line to /output/entry.txt, falling back to
-./entry.txt on a local run. The attachment was, in fact, attached.
+Writes exactly one review line to /output/entry.txt, falling back to
+./entry.txt on a local run. The wallet has seen things.
 """
 
 import os
 
 LINE = (
-    "Per my last email, which I wrote, sent, and have now explained "
-    "three times: the attachment was, in fact, attached."
+    "Two stars: he only opens me for gas station snacks and "
+    "'limited-time' game skins, then acts shocked at the balance "
+    "like I spent it."
 )
 
 
