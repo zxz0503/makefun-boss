@@ -1,14 +1,14 @@
-"""Entry for make.fun bounty: One Line: The Funniest Excuse for Being Late.
+"""Entry for make.fun bounty: Funniest Excuse for Being Late.
 
 Writes exactly one excuse line to /output/entry.txt, falling back to
-./entry.txt on a local run. The tortoise had the right of way.
+./entry.txt on a local run. The elevator is polling well.
 """
 
 import os
 
 LINE = (
-    "Sorry I'm late, I got stuck behind a man walking a tortoise on a "
-    "leash and overtaking him felt like a hate crime."
+    "Sorry I'm late — my elevator stopped on every floor like it was "
+    "running for mayor, and I had to shake hands with all nine campaigns."
 )
 
 
