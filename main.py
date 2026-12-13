@@ -1,31 +1,28 @@
-"""A single excuse, delivered with a straight face.
+"""The message that stays in the drafts folder forever.
 
-The program stores one sentence in the output file the judges read,
-then echoes it to the terminal so the run is easy to eyeball.
+One sentence, saved to the output file and printed. HR need not worry.
 """
 
 import os
 
-EXCUSE = (
-    "Sorry I'm late — a goose took my parking spot, stared me down "
-    "for ten minutes, and honestly, it had seniority."
+UNSENT = (
+    "Great news: I finished the report you asked for yesterday, "
+    "the one due tomorrow, and the one you'll remember asking for on Friday."
 )
 
 
-def drop_the_line() -> str:
-    """Write the excuse where it belongs; return the path used."""
-    preferred = os.path.join("/output", "entry.txt")
+def save_sentence() -> None:
+    """Persist the sentence, preferring the judges' output folder."""
+    target = os.path.join("/output", "entry.txt")
     try:
         os.makedirs("/output", exist_ok=True)
-        with open(preferred, "w", encoding="utf-8") as handle:
-            handle.write(EXCUSE)
-        return preferred
+        with open(target, "w", encoding="utf-8") as sink:
+            sink.write(UNSENT)
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(EXCUSE)
-        return "entry.txt"
+        with open("entry.txt", "w", encoding="utf-8") as sink:
+            sink.write(UNSENT)
 
 
 if __name__ == "__main__":
-    drop_the_line()
-    print(EXCUSE)
+    save_sentence()
+    print(UNSENT)
