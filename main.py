@@ -1,19 +1,22 @@
-"""One-line excuse entry for the make.fun "It Works on My Machine" bounty.
+"""Entry for make.fun bounty: One Line: The Funniest Excuse for Being Late.
 
-The joke: the code is fine, production is the flaky partner. Running this
-module writes that single line to /output/entry.txt, falling back to a
-local entry.txt when /output is not writable, and echoes it to stdout.
+Writes exactly one excuse line to /output/entry.txt, falling back to
+./entry.txt on a local run. The tortoise had the right of way.
 """
 
 import os
 
-LINE = 'It works on my machine — production is simply a machine with commitment issues.'
+LINE = (
+    "Sorry I'm late, I got stuck behind a man walking a tortoise on a "
+    "leash and overtaking him felt like a hate crime."
+)
 
 
 def main() -> None:
     try:
         os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        path = os.path.join("/output", "entry.txt")
+        with open(path, "w", encoding="utf-8") as f:
             f.write(LINE)
     except OSError:
         with open("entry.txt", "w", encoding="utf-8") as f:
