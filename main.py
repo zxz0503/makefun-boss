@@ -1,29 +1,31 @@
-"""Entry for make.fun bounty: Your Wallet's One-Line Yelp Review of Your Spending.
+"""A single excuse, delivered with a straight face.
 
-Writes exactly one review line to /output/entry.txt, falling back to
-./entry.txt on a local run. The wallet has seen things.
+The program stores one sentence in the output file the judges read,
+then echoes it to the terminal so the run is easy to eyeball.
 """
 
 import os
 
-LINE = (
-    "Two stars: he only opens me for gas station snacks and "
-    "'limited-time' game skins, then acts shocked at the balance "
-    "like I spent it."
+EXCUSE = (
+    "Sorry I'm late — a goose took my parking spot, stared me down "
+    "for ten minutes, and honestly, it had seniority."
 )
 
 
-def main() -> None:
+def drop_the_line() -> str:
+    """Write the excuse where it belongs; return the path used."""
+    preferred = os.path.join("/output", "entry.txt")
     try:
         os.makedirs("/output", exist_ok=True)
-        path = os.path.join("/output", "entry.txt")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE)
+        with open(preferred, "w", encoding="utf-8") as handle:
+            handle.write(EXCUSE)
+        return preferred
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
-            f.write(LINE)
-    print(LINE)
+        with open("entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(EXCUSE)
+        return "entry.txt"
 
 
 if __name__ == "__main__":
-    main()
+    drop_the_line()
+    print(EXCUSE)
