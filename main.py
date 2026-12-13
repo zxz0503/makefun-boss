@@ -1,15 +1,14 @@
-"""Entry for make.fun bounty: Your Wallet's One-Line Yelp Review of Your Spending.
+"""Entry for make.fun bounty: One Line: The Funniest Excuse for Being Late.
 
-Writes exactly one review line to /output/entry.txt, falling back to
-./entry.txt on a local run. The wallet has seen things.
+Writes exactly one excuse line to /output/entry.txt, falling back to
+./entry.txt on a local run. The elevator is running for mayor.
 """
 
 import os
 
 LINE = (
-    "Two stars: he only opens me for gas station snacks and "
-    "'limited-time' game skins, then acts shocked at the balance "
-    "like I spent it."
+    "Sorry I'm late — my elevator stopped on every floor like it was "
+    "running for mayor, and I had to shake hands with all nine campaigns."
 )
 
 
